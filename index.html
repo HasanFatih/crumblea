@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumblea — Support &amp; Destek</title>
+  <style>
+    :root { --bg: #E9E5F8; --card: #FFFFFF; --ink: #1F3B52; --muted: #4E677A; --accent: #1B7BBF; --accent2: #36A8E0; --border: #C5DEF0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #E9E5F8 0%, #F7F5FD 100%); color: var(--ink); min-height: 100vh; padding: 32px 16px; }
+    .wrap { max-width: 720px; margin: 0 auto; background: var(--card); border-radius: 24px; border: 2px solid var(--border); box-shadow: 0 14px 36px rgba(31, 59, 82, 0.12); overflow: hidden; }
+    .hero { background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #fff; padding: 32px 24px; text-align: center; }
+    .hero h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0.5px; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 15px; }
+    .body { padding: 28px 24px 32px; line-height: 1.65; }
+    .lang-bar { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; }
+    .lang-btn { border: 1.5px solid var(--border); background: #F5FAFD; color: var(--ink); font-weight: 700; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+    .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    h2 { font-size: 18px; margin: 22px 0 8px; color: var(--ink); }
+    p, li { color: var(--muted); font-size: 15px; }
+    .btn { display: inline-block; margin-top: 10px; padding: 11px 20px; border-radius: 999px; background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; }
+    .box { background: #F4FAFD; border: 1.5px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-top: 16px; }
+    .footer { text-align: center; font-size: 12.5px; color: #7A8F9E; padding: 18px; border-top: 1px solid #E6F0F6; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Crumblea</h1>
+      <p>Endless Rotating Patisserie Puzzle Game for iPhone &amp; iPad</p>
+    </div>
+    <div class="body">
+      <div class="lang-bar">
+        <button id="btn-tr" class="lang-btn active" onclick="setLang('tr')">Türkçe</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+      </div>
+
+      <div id="sec-tr">
+        <h2>Oyun Hakkında</h2>
+        <p><strong>Crumblea</strong>, dönen kare tatlı standı etrafında müşterilerin siparişlerini zamanında yetiştirmeye çalıştığın sonsuz bir pastane strateji ve bulmaca oyunudur. Standı kilitlemeden tatlıları yerleştir, serileri yakala, yeni tatlıların ve başarımların kilidini aç!</p>
+
+        <div class="box">
+          <h2 style="margin-top:0;">Destek &amp; İletişim</h2>
+          <p>Oyunla ilgili soru, öneri, hata bildirimi veya satın alma (Restore Purchases) desteği için GitHub destek sayfamız üzerinden bize ulaşabilirsin:</p>
+          <a class="btn" href="https://github.com/HasanFatih/crumblea/issues" target="_blank" rel="noopener">Destek Talebi Aç</a>
+        </div>
+
+        <h2>Gizlilik Politikası</h2>
+        <p>Kişisel verilerin korunması ve reklam/satın alma gizlilik detayları için gizlilik politikamızı inceleyebilirsin:</p>
+        <a class="btn" href="privacy.html">Gizlilik Politikasını Oku</a>
+      </div>
+
+      <div id="sec-en" class="hidden">
+        <h2>About Crumblea</h2>
+        <p><strong>Crumblea</strong> is an endless rotating patisserie puzzle game for iPhone and iPad. Place desserts onto the spinning square stand without locking it, fulfill corner guests' orders on time, build combos, and unlock new pastries and achievements!</p>
+
+        <div class="box">
+          <h2 style="margin-top:0;">Support &amp; Contact</h2>
+          <p>For questions, feedback, bug reports, or In-App Purchase assistance (including Restore Purchases), please reach out via our support page:</p>
+          <a class="btn" href="https://github.com/HasanFatih/crumblea/issues" target="_blank" rel="noopener">Contact Support</a>
+        </div>
+
+        <h2>Privacy Policy</h2>
+        <p>Read how Crumblea handles local game data, Google AdMob advertising, and Apple In-App Purchases:</p>
+        <a class="btn" href="privacy.html">Read Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer">&copy; 2026 Crumblea. All rights reserved.</div>
+  </div>
+  <script>
+    function setLang(l) {
+      document.getElementById('sec-tr').classList.toggle('hidden', l !== 'tr');
+      document.getElementById('sec-en').classList.toggle('hidden', l !== 'en');
+      document.getElementById('btn-tr').classList.toggle('active', l === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    }
+    if (!navigator.language.toLowerCase().startsWith('tr')) setLang('en');
+  </script>
+</body>
+</html>
